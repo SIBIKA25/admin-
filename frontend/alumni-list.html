@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumni Records · Alumni Platform</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dark-mode.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo">AP</div>
+            <h2>Alumni Platform</h2>
+        </div>
+        <nav class="nav-section">
+            <div class="nav-item" data-page="dashboard.html" onclick="location.href='dashboard.html'">
+                <span class="icon">📊</span> Dashboard
+            </div>
+            <div class="nav-item active" data-page="alumni-list.html" onclick="location.href='alumni-list.html'">
+                <span class="icon">🎓</span> Alumni Records
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="text-muted" style="font-size:12px; margin-bottom:10px;" id="sidebarUserEmail"></div>
+            <button class="btn btn-outline" style="width:100%;" id="logoutBtn">Logout</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="topbar">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <button class="icon-btn hamburger" id="hamburger">☰</button>
+                <h1>Alumni Records</h1>
+            </div>
+            <div class="actions">
+                <button class="icon-btn" id="themeToggleBtn"><span id="themeToggleIcon" class="theme-toggle-icon">🌙</span></button>
+                <button class="btn btn-primary" id="addAlumniBtn">+ Add Alumni</button>
+            </div>
+        </div>
+
+        <div class="filters-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Search by name...">
+            <select id="filterDepartment"><option value="">All Departments</option></select>
+            <select id="filterBatch">
+                <option value="">All Batches</option>
+                <script>for(let y=2026;y>=1990;y--)document.write(`<option value="${y}">${y}</option>`)</script>
+            </select>
+            <input type="text" id="filterLocation" placeholder="Filter by location...">
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th><th>Department</th><th>Batch</th>
+                        <th>Company</th><th>Location</th><th>Email</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="alumniTableBody"></tbody>
+            </table>
+        </div>
+    </main>
+</div>
+
+<!-- Add / Edit Modal -->
+<div class="modal-overlay" id="alumniModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modalTitle">Add Alumni</h3>
+            <button class="modal-close" id="modalCloseBtn">&times;</button>
+        </div>
+        <form id="alumniForm">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="f_fullName" required>
+                </div>
+                <div class="form-group">
+                    <label>Register Number</label>
+                    <input type="text" id="f_registerNumber" required>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Department</label>
+                    <input type="text" id="f_department" required>
+                </div>
+                <div class="form-group">
+                    <label>Batch Year</label>
+                    <input type="number" id="f_batchYear" required>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="f_email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="f_phoneNumber">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Current Company</label>
+                    <input type="text" id="f_currentCompany">
+                </div>
+                <div class="form-group">
+                    <label>Job Role</label>
+                    <input type="text" id="f_jobRole">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="f_location">
+                </div>
+                <div class="form-group">
+                    <label>LinkedIn URL</label>
+                    <input type="url" id="f_linkedinUrl">
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Save Record</button>
+        </form>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/alumni.js"></script>
+</body>
+</html>

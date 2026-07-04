@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Alumni Platform</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dark-mode.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="app-layout" id="dashboardRoot">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo">AP</div>
+            <h2>Alumni Platform</h2>
+        </div>
+        <nav class="nav-section">
+            <div class="nav-item active" data-page="dashboard.html" onclick="location.href='dashboard.html'">
+                <span class="icon">📊</span> Dashboard
+            </div>
+            <div class="nav-item" data-page="alumni-list.html" onclick="location.href='alumni-list.html'">
+                <span class="icon">🎓</span> Alumni Records
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="text-muted" style="font-size:12px; margin-bottom:10px;" id="sidebarUserEmail"></div>
+            <button class="btn btn-outline" style="width:100%;" id="logoutBtn">Logout</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="topbar">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <button class="icon-btn hamburger" id="hamburger">☰</button>
+                <h1>Dashboard Overview</h1>
+            </div>
+            <div class="actions">
+                <button class="icon-btn" id="themeToggleBtn"><span id="themeToggleIcon" class="theme-toggle-icon">🌙</span></button>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <div class="stat-card">
+                <div class="stat-icon icon-purple">🎓</div>
+                <div class="stat-value" id="totalAlumniCount">–</div>
+                <div class="stat-label">Total Alumni</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-cyan">🏛️</div>
+                <div class="stat-value" id="totalDeptCount">–</div>
+                <div class="stat-label">Departments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-green">📅</div>
+                <div class="stat-value" id="totalBatchCount">–</div>
+                <div class="stat-label">Batches Represented</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-orange">🕒</div>
+                <div class="stat-value" id="recentActivityCount">–</div>
+                <div class="stat-label">Recent Additions</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="panel">
+                <h3>Department-wise Alumni</h3>
+                <canvas id="departmentChart" height="120"></canvas>
+            </div>
+            <div class="panel">
+                <h3>Batch-wise Distribution</h3>
+                <canvas id="batchChart" height="120"></canvas>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="panel">
+                <h3>Recent Alumni Activity</h3>
+                <div id="recentActivityList"></div>
+            </div>
+            <div class="panel" id="predictionPanel">
+                <h3>Predicted Alumni Growth</h3>
+                <p class="text-muted">Loading predictive insights…</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
